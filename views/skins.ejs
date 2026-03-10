@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marvel Rivals Skins</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/logo-mr.ico">
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<h1>Marvel Rivals Skins</h1>
+
+<div class="skins-container">
+
+  <% skins.forEach(skin => { %>
+    <div class="skin-card">
+      
+      <img 
+        src="https://marvelrivalsapi.com/rivals<%= skin.image %>" 
+        onerror="this.onerror=null; this.src='https://marvelrivalsapi.com/rivals<%= skin.image %>';"
+        alt="<%= skin.name %>"
+      >
+
+      <h3><%= skin.name %></h3>
+      <p class="hero-name"><%= skin.hero %></p>
+
+    </div>
+<% }) %>
+
+</div>
+
+</body>
+</html>

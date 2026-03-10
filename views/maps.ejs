@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marvel Rivals Maps</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/logo-mr.ico">
+</head>
+
+<body>
+<%- include("partials/navbar") %>
+
+<h1>Marvel Rivals Maps</h1>
+
+<div class="mode-filter">
+    <span class="mode active" data-mode="all">All</span>
+    <span class="mode" data-mode="Convoy">Convoy</span>
+    <span class="mode" data-mode="Convergence">Convergence</span>
+    <span class="mode" data-mode="Domination">Domination</span>
+</div>
+
+<div class="maps-container">
+  <% maps.forEach(map => { %>
+
+    <div class="map-card" data-mode="<%= map.game_mode %>">
+      <h2><%= map.name %></h2>
+      <p class="map-location"><strong>Location:</strong> <%= map.location %></p>
+
+      <% if (map.images && map.images.length > 0) { %>
+        <img 
+          src="https://marvelrivalsapi.com<%= map.images[2] || map.images[0] %>" 
+          alt="<%= map.name %>"
+          class="map-image"
+        >
+      <% } %>
+
+      <p class="map-description">
+        <%= map.description %>
+      </p>
+      
+      <span class="game-mode"><%= map.game_mode %></span>
+    </div>
+
+  <% }) %>
+</div>
+
+<script>
+const mapCards = document.querySelectorAll(".map-card");
+const modes = document.querySelectorAll(".mode");
+
+modes.forEach(modeBtn => {
+    modeBtn.addEventListener("click", () => {
+        // 1. Gérer l'état actif des boutons
+        modes.forEach(m => m.classList.remove("active"));
+        modeBtn.classList.add("active");
+
+        const selectedMode = modeBtn.dataset.mode;
+
+        mapCards.forEach(card => {
+            const cardMode = card.dataset.mode;
+
+            // On retire l'ancienne animation pour pouvoir la relancer
+            card.classList.remove("fade-in");
+
+            if (selectedMode === "all" || cardMode === selectedMode) {
+                card.style.display = "block";
+                
+                // Petit hack (void card.offsetWidth) pour forcer le navigateur 
+                // à redessiner l'élément et rejouer l'animation
+                void card.offsetWidth; 
+                
+                card.classList.add("fade-in");
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

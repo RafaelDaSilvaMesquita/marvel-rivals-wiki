@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marvel Rivals Heroes</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/logo-mr.ico">
+</head>
+
+<body>
+<%- include("partials/navbar") %>
+
+<h1>Marvel Rivals Heroes</h1>
+
+<div class="search-container">
+
+    <input
+        type="text"
+        id="heroSearch"
+        placeholder="Search a hero..."
+        onkeyup="filterHeroes()">
+</div>
+
+<div class="role-filter">
+    <span class="role active" data-role="all">All</span>
+    <span class="role" data-role="Vanguard">
+        <img src="/assets/icons/vanguard.png" alt="Vanguard" class="role-icon">
+        Vanguard
+    </span>
+    <span class="role" data-role="Duelist">
+        <img src="/assets/icons/duelist.png" alt="Duelist" class="role-icon">
+        Duelist
+    </span>
+    <span class="role" data-role="Strategist">
+        <img src="/assets/icons/strategist.png" alt="Strategist" class="role-icon">
+        Strategist
+    </span>
+</div>
+
+<div class="heroes-container">
+
+<% heroes.forEach(hero => { %>
+
+    <div class="hero-card" data-name="<%= hero.name.toLowerCase() %>" data-role="<%= hero.role %>">
+
+        <img 
+        src="https://marvelrivalsapi.com<%= hero.imageUrl %>"
+        onerror="this.onerror=null; this.src='https://marvelrivalsapi.com/rivals<%= hero.imageUrl %>';"
+        alt="<%= hero.name %>"
+        class="hero-card-image">
+
+        <h2><%= hero.name %></h2>
+
+        <p class="role">
+            <%= hero.role %>
+        </p>
+
+        <p class="difficulty">
+            Difficulty : <%= hero.difficulty %>
+        </p>
+
+        <a class="hero-button" href="/heroes/<%= hero.id %>">
+            Voir le héros
+        </a>
+
+    </div>
+
+<% }) %>
+
+</div>
+
+<script>
+
+function filterHeroes() {
+
+    const input = document.getElementById("heroSearch");
+    const filter = input.value.toLowerCase();
+
+    const heroes = document.querySelectorAll(".hero-card");
+
+    heroes.forEach(hero => {
+
+        const name = hero.getAttribute("data-name");
+
+        if (name.includes(filter)) {
+            hero.style.display = "block";
+        } else {
+            hero.style.display = "none";
+        }
+
+    });
+
+}
+</script>
+
+<!--<script> AVANT LA MISE EN PLACE DU FILTRE ET RECHERCHE COMBINER
+const roles = document.querySelectorAll(".role");
+const heroCards = document.querySelectorAll(".hero-card");
+
+roles.forEach(role => {
+    role.addEventListener("click", () => {
+        // Retirer active de tous
+        roles.forEach(r => r.classList.remove("active"));
+        // Ajouter active au clic
+        role.classList.add("active");
+
+        const selectedRole = role.dataset.role;
+
+        heroCards.forEach(card => {
+            const heroRole = card.querySelector(".role").textContent.trim();
+
+            if (selectedRole === "all" || heroRole === selectedRole) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
+</script>-->
+<script>
+const heroCards = document.querySelectorAll(".hero-card");
+const heroSearch = document.getElementById("heroSearch");
+const roles = document.querySelectorAll(".role");
+
+let selectedRole = "all";
+
+roles.forEach(role => {
+    role.addEventListener("click", () => {
+        // Active le rôle cliqué
+        roles.forEach(r => r.classList.remove("active"));
+        role.classList.add("active");
+        selectedRole = role.dataset.role;
+        filterHeroes();
+    });
+});
+
+function filterHeroes() {
+    const searchTerm = heroSearch.value.toLowerCase();
+
+    heroCards.forEach(card => {
+        const name = card.dataset.name;
+        const role = card.dataset.role;
+
+        // Afficher uniquement si le nom et le rôle correspondent
+        if ((name.includes(searchTerm)) && (selectedRole === "all" || role === selectedRole)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+</body>
+</html>

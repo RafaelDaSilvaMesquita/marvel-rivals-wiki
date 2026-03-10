@@ -1,0 +1,130 @@
+===========
+= A FAIRE =
+===========
+Point d'amélioration à trouver : 
+
+    - Rajouter la page Maps
+    - Rajouter la page Skins
+    - Penser à concevoir une page d'acceeuil avec des animations
+    - Ajouter une partie sur les compétences dans le détails des héros 
+    - Rajouter l'icon Marvel Rivals à côté du titre
+
+
+========
+= FAIT =
+========
+Point d'amélioration résolu : 
+
+    - Pouvoir afficher les images avec l'url de base et l'url avec /rivals
+
+Taille image page "Heroes" :
+181 x 329
+Certaine exception, exemple :
+image Human Torch : 154 x 281
+
+requête chat :
+
+OK on va refaire un récap de tout car actuellement j'ai à nouveau l'erreur de la ligne 14 : "maps.forEach is not a function"
+Je vais donc te renvoyer chaque élément concernant "maps" afin de s'assurer de trouver les erreurs dans le code et résoudre
+se problème ! Tout commençons par les différents fichiers, le premier marvelService.js : 
+const axios = require('axios');
+
+const api = axios.create({
+    baseURL: process.env.BASE_URL,
+    headers: {
+        'x-api-key': process.env.MARVEL_API_KEY
+    }
+});
+
+const getHeroes = async () => {
+    try {
+        const response = await api.get('/heroes');
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error.response?.data || error.message);
+        return null;
+    }
+};
+
+async function getMaps() {
+  try {
+    const response = await axios.get(
+      "https://marvelrivalsapi.com/api/v1/maps",
+      {
+        headers: {
+          "x-api-key": process.env.MARVEL_API_KEY
+        }
+      }
+    );
+
+    return response.data;
+
+  } catch (error) {
+    console.error("Maps API Error:", error.response?.data || error.message);
+    return [];
+  }
+}
+
+module.exports = {
+    getHeroes,
+    getMaps
+};
+Puis maps.js : 
+const express = require("express");
+const router = express.Router();
+const marvelService = require("../services/marvelService");
+
+router.get("/", async (req, res) => {
+  try {
+    const maps = await marvelService.getMaps();
+
+    res.render("maps", {
+      maps: maps
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.send("Erreur lors du chargement des héros");
+  }
+});
+
+module.exports = router;
+et maps.ejs : 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marvel Rivals Maps</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<%- include("partials/navbar") %>
+
+<h1>Marvel Rivals Maps</h1>
+
+<div class="maps-container">
+  <% maps.forEach(map => { %>
+
+    <div class="map-card">
+
+      <h2><%= map.name %></h2>
+
+      <% if (map.images && map.images.length > 0) { %>
+        <img 
+          src="https://marvelrivalsapi.com<%= map.images[0] %>" 
+          alt="<%= map.name %>"
+        >
+      <% } %>
+
+    </div>
+
+  <% }) %>
+</div>
+
+</body>
+</html>
+qui contient d'ailleurs l'erreur à la ligne 14.
+Je me fiche que l'affichage ne soit pas en carrousel ou autre, le plus important est que l'on arrive à récupérer les maps 
+depuis l'api, cependant dans la doc, il est indiqué que les données dans la v1, voici un exemple trouvé dans la doc : 
+"url": "https://marvelrivalsapi.com/api/v1/maps?page&limit"
+désormais il faut voir comment on peut récupérer ses données depuis l'api pour ensuite les afficher ! 

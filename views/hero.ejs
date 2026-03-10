@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Fiche de <%= hero.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/logo-mr.ico">
+
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<div class="hero-detail">
+
+    <div class="hero-header">
+
+        <img 
+        src="https://marvelrivalsapi.com<%= hero.imageUrl %>" 
+        onerror="this.onerror=null; this.src='https://marvelrivalsapi.com/rivals<%= hero.imageUrl %>';"
+        alt="<%= hero.name %>"
+        class="hero-image">
+
+        <div class="hero-info-text">
+
+            <h1>
+                <%= hero.name %>
+                <br><span class="hero-role">
+                    <%= hero.role %>
+                </span>
+            </h1>
+
+            <p><strong>Real Name :</strong> <%= hero.real_name %></p>
+
+            <p><strong>Difficulty :</strong> <%= hero.difficulty %></p>
+
+        </div>
+
+    </div>
+
+
+    <h2>Biography</h2>
+
+    <p class="hero-bio">
+        <%= hero.bio %>
+    </p>
+
+
+    <h2>Skins</h2>
+
+    <div class="skins-container">
+
+        <% hero.costumes.forEach(costume => { %>
+
+            <div class="skin-card">
+
+                <img 
+                src="https://marvelrivalsapi.com/rivals<%= costume.imageUrl %>"
+                onerror="this.onerror=null; this.src='https://marvelrivalsapi.com<%= costume.imageUrl %>';"
+                alt="<%= costume.name %>">
+
+                <p><%= costume.name %></p>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

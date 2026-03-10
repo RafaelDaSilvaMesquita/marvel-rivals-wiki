@@ -1,0 +1,317 @@
+/* BODY */
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* PAGE HEROES */
+.heroes-container {
+    display: grid;
+    /* AVANT grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));*/
+    grid-template-columns: repeat(auto-fill, 250px);
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+}
+
+.hero-card {
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 250px;
+    margin: auto;
+    transition: transform 0.2s;
+}
+
+.hero-card:hover {
+    transform: scale(1.03);
+}
+
+.role {
+    color: #94a3b8;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: #e11d48;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.hero-card-image {
+    width: 181px;
+    height: 329px;
+    /* Garde le ratio et coupe ce qui dépasse */
+    object-fit: cover; 
+    /* Aligne le cadrage sur le haut (souvent mieux pour les visages/bustes) */
+    object-position: top;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.difficulty {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* BARRE DE RECHERCHE */
+.search-container {
+
+    margin: 30px;
+    text-align: center;
+}
+
+#heroSearch {
+
+    width: 300px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+}
+
+/* FILTRE DE ROLE */
+.role-filter {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.role-filter .role {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    margin: 0 10px;
+    font-weight: bold;
+    color: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: #0f172a;
+    transition: 0.2s;
+    vertical-align: middle;
+}
+
+.role-filter .role:hover,
+.role-filter .role.active {
+    background-color: #1e293b;
+}
+
+.role-filter .role-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #020617;
+    padding: 15px 40px;
+    border-bottom: 2px solid #e11d48;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-logo img {
+    height: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #e11d48;
+}
+
+.nav-logo img {
+    height: 40px;
+    transition: transform 0.2s ease;
+}
+
+.nav-logo img:hover {
+    transform: scale(1.1);
+}
+
+/* PAGE HERO DETAIL */
+.hero-detail {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+}
+
+.hero-role {
+    font-size: 14px;
+    /*margin-left: 10px;*/
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e11d48;
+}
+
+.hero-detail ul {
+    list-style: none;
+    padding: 0;
+}
+
+.hero-detail li {
+    background: #1e293b;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.hero-header {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 200px;
+    border-radius: 10px;
+}
+
+.hero-info-text {
+    text-align: left;
+}
+
+.hero-bio {
+    max-width: 700px;
+    margin-bottom: 30px;
+    text-align: left;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 100%;
+}
+
+.skins-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.skin-card {
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.skin-card img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+/* PAGE MAPS */
+.maps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+.map-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.map-card {
+    background: #1e293b;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #334155;
+}
+
+.map-image {
+    width: 100%;
+    height: 300px; /* Hauteur fixe pour l'uniformité */
+    object-fit: cover; /* Pour ne pas déformer les paysages */
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.game-mode {
+    display: inline-block;
+    background: #e11d48;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* FILTRE DE MAPS PAR MODE */
+.mode-filter {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Pour que les boutons passent à la ligne sur mobile */
+    gap: 10px;
+}
+
+.mode-filter .mode {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    font-weight: bold;
+    color: #f8f9fa;
+    padding: 5px 15px;
+    border-radius: 6px;
+    background-color: #0f172a;
+    transition: 0.2s;
+    border: 1px solid #334155;
+}
+
+.mode-filter .mode:hover,
+.mode-filter .mode.active {
+    background-color: #e11d48; /* Rouge Marvel pour le mode actif ! */
+    border-color: #e11d48;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px); /* Petit mouvement de bas en haut */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* La classe qui déclenche l'animation */
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
